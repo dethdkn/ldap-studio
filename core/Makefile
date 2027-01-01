@@ -30,9 +30,9 @@ endif
 ARCHS ?= $(shell uname -m)
 ARCHFLAGS := $(foreach a,$(ARCHS),-arch $(a))
 
-ifdef MACOSX_DEPLOYMENT_TARGET
+# Same as the Xcode project, so `make test` and the app share objects.
+MACOSX_DEPLOYMENT_TARGET ?= 15.0
 MINFLAG := -mmacosx-version-min=$(MACOSX_DEPLOYMENT_TARGET)
-endif
 
 # Xcode sets SDKROOT; standalone, resolve it so compile_commands.json is
 # self-contained for tools (clang-tidy) that lack Apple clang's baked-in SDK.
