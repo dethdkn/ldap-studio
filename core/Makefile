@@ -4,8 +4,8 @@
 # From Xcode:  the "Build C Core" script phase runs `make`, passing ARCHS,
 #              MACOSX_DEPLOYMENT_TARGET and SDKROOT through the environment.
 #
-# Depends on the Homebrew formulae in ../Brewfile (openldap, openssl@4,
-# libxcrypt) — all keg-only, so their include paths are added explicitly.
+# Depends on the libraries ../scripts/fetch-libs.sh puts in vendor/ (OpenLDAP,
+# OpenSSL, libxcrypt, libssh2).
 
 SRC := $(wildcard src/*.c)
 HDR := $(wildcard src/*.h include/*.h)
@@ -13,7 +13,7 @@ OBJ := $(SRC:%.c=build/%.o)
 LIB := build/libldapstudio.a
 
 CC ?= clang
-BREW ?= brew
+VENDOR := vendor
 
 # clang-format ships with the Command Line Tools; clang-tidy comes from a
 # Homebrew llvm keg. Fall back to those if they're not on PATH; override
@@ -23,25 +23,8 @@ CLANG_FORMAT ?= $(firstword $(shell command -v clang-format 2>/dev/null) \
 CLANG_TIDY   ?= $(firstword $(shell command -v clang-tidy 2>/dev/null) \
                             $(wildcard /opt/homebrew/opt/llvm*/bin/clang-tidy) clang-tidy)
 
-OPENLDAP  := $(shell $(BREW) --prefix openldap 2>/dev/null)
-OPENSSL   := $(shell $(BREW) --prefix openssl@4 2>/dev/null)
-LIBXCRYPT := $(shell $(BREW) --prefix libxcrypt 2>/dev/null)
-LIBSSH2   := $(shell $(BREW) --prefix libssh2 2>/dev/null)
-
-ifeq ($(OPENLDAP),)
-$(error openldap not found — run `brew bundle` from the repo root)
-endif
-
-ifeq ($(OPENSSL),)
-$(error openssl@4 not found — run `brew bundle` from the repo root)
-endif
-
-ifeq ($(LIBXCRYPT),)
-$(error libxcrypt not found — run `brew bundle` from the repo root)
-endif
-
-ifeq ($(LIBSSH2),)
-$(error libssh2 not found — run `brew bundle` from the repo root)
+ifeq ($(wildcard $(VENDOR)/lib),)
+$(error core/vendor not found — run `scripts/fetch-libs.sh` from the repo root)
 endif
 
 ARCHS ?= $(shell uname -m)
@@ -59,11 +42,7 @@ SYSROOT := -isysroot $(SDKROOT)
 endif
 
 CFLAGS ?= -std=c11 -O2 -Wall -Wextra -fno-common
-CPPFLAGS += -Iinclude -Isrc \
-            -I$(OPENLDAP)/include \
-            -I$(OPENSSL)/include \
-            -I$(LIBXCRYPT)/include \
-            -I$(LIBSSH2)/include
+CPPFLAGS += -Iinclude -Isrc -I$(VENDOR)/include
 
 all: $(LIB)
 
@@ -107,8 +86,8 @@ test: $(TEST_BIN)
 
 $(TEST_BIN): tests/selftest.c $(LIB)
 	$(CC) $(SYSROOT) $(CFLAGS) $(CPPFLAGS) $< $(LIB) -o $@ \
-	    -L$(OPENLDAP)/lib -lldap -llber -L$(OPENSSL)/lib -lssl -lcrypto \
-	    -L$(LIBXCRYPT)/lib -lcrypt -L$(LIBSSH2)/lib -lssh2 -lsasl2 \
+	    -L$(VENDOR)/lib -Wl,-rpath,$(abspath $(VENDOR)/lib) \
+	    -lldap -llber -lssl -lcrypto -lcrypt -lssh2 -lsasl2 \
 	    -framework CoreFoundation -framework CoreGraphics -framework ImageIO
 
 .PHONY: all clean compdb format format-check tidy test

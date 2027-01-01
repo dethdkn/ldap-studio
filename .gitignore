@@ -13,6 +13,7 @@ xcuserdata/
 
 # C core
 core/build/
+core/vendor/
 core/compile_commands.json
 
 # Nuxt

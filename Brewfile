@@ -1,5 +1,1 @@
-brew "openldap"
-brew "openssl@4"
-brew "libxcrypt"
-brew "libssh2"
 brew "bear"
