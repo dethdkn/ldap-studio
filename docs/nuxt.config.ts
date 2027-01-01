@@ -70,4 +70,5 @@ export default defineNuxtConfig({
     ],
   },
   linkChecker: { enabled: false },
+  skewProtection: false,
 })
