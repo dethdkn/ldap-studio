@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/dethdkn/ldap-studio/releases/latest"><img src="https://img.shields.io/github/v/release/dethdkn/ldap-studio?label=release" alt="Latest release"></a>
   <a href="https://github.com/dethdkn/ldap-studio/releases"><img src="https://img.shields.io/github/downloads/dethdkn/ldap-studio/total" alt="Downloads"></a>
-  <img src="https://img.shields.io/badge/macOS-27%2B-black?logo=apple" alt="macOS 27+">
+  <img src="https://img.shields.io/badge/macOS-15%2B-black?logo=apple" alt="macOS 15+">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/dethdkn/ldap-studio" alt="MIT License"></a>
 </p>
 
@@ -41,7 +41,7 @@
 
 ## Requirements
 
-- macOS 27 (Golden Gate) or later
+- macOS 15 (Sequoia) or later
 - Apple Silicon (arm64); there's currently no Intel build
 
 ## Installation
@@ -62,12 +62,12 @@ Download the newest version from the [Releases page](https://github.com/dethdkn/
 
 ## Build from Source
 
-The UI is SwiftUI and the LDAP core (`core/`) is C, built on Homebrew's OpenLDAP, OpenSSL, libxcrypt, and libssh2. You'll need Xcode and [Homebrew](https://brew.sh).
+The UI is SwiftUI and the LDAP core (`core/`) is C, built on OpenLDAP, OpenSSL, libxcrypt, and libssh2. You'll need Xcode. `scripts/fetch-libs.sh` downloads the libraries, as built by [Homebrew](https://brew.sh) for macOS 15.
 
 ```bash
 git clone https://github.com/dethdkn/ldap-studio.git
 cd ldap-studio
-brew bundle
+scripts/fetch-libs.sh
 ```
 
 Then open `ldap-studio.xcodeproj` in Xcode and run the `ldap-studio` scheme, or build a Release `.app` from the command line:

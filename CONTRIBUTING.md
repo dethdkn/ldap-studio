@@ -25,12 +25,12 @@ Security issues should **not** go in a public issue. See [SECURITY.md](SECURITY.
 
 ## Development Setup
 
-You'll need Xcode and [Homebrew](https://brew.sh).
+You'll need Xcode. `scripts/fetch-libs.sh` downloads the C libraries into `core/vendor`; run it again to update them.
 
 ```bash
 git clone https://github.com/dethdkn/ldap-studio.git
 cd ldap-studio
-brew bundle
+scripts/fetch-libs.sh
 ```
 
 Open `ldap-studio.xcodeproj` in Xcode and run the `ldap-studio` scheme. The C core is compiled automatically as part of the build. To build a Release `.app` from the command line, run `scripts/build.sh`.
@@ -43,7 +43,7 @@ From `core/`:
 make test          # assert-based self-checks (tests/selftest.c)
 make format        # format with clang-format
 make format-check  # check formatting without changing files
-make compdb        # regenerate compile_commands.json (for clangd and tidy)
+make compdb        # regenerate compile_commands.json (for clangd and tidy; needs `brew bundle`)
 make tidy          # static analysis with clang-tidy
 ```
 
