@@ -2,7 +2,7 @@
   const UNBLOCK_COMMAND = 'xattr -cr /Applications/ldap-studio.app'
   const BUILD_COMMANDS = [
     'git clone https://github.com/dethdkn/ldap-studio && cd ldap-studio',
-    'brew bundle',
+    './scripts/fetch-libs.sh',
     './scripts/build.sh',
   ]
 
@@ -83,12 +83,12 @@
     "unblock_title": "Still blocked? Clear the quarantine flag",
     "unblock_text": "Run this in Terminal, then open the app again.",
     "requirements_title": "Requirements",
-    "requirements_os": "macOS 27 Golden Gate or later",
+    "requirements_os": "macOS 15 Sequoia or later",
     "requirements_chip": "Apple Silicon (arm64). There is no Intel build yet.",
     "update_title": "Updating",
     "update_text": "The app checks GitHub for a new version when it launches, and you can check any time from the app menu (Check for Updates…). To update, download the new zip and replace the app in Applications.",
     "source_title": "Build from source",
-    "source_text": "Needs Xcode and Homebrew. The script builds a Release app and zips it into the dist folder."
+    "source_text": "Needs Xcode. The last script builds a Release app and zips it into the dist folder."
   },
   "pt": {
     "eyebrow": "Instalar",
@@ -104,12 +104,12 @@
     "unblock_title": "Continua bloqueado? Limpe a quarentena",
     "unblock_text": "Rode isto no Terminal e abra o app de novo.",
     "requirements_title": "Requisitos",
-    "requirements_os": "macOS 27 Golden Gate ou superior",
+    "requirements_os": "macOS 15 Sequoia ou superior",
     "requirements_chip": "Apple Silicon (arm64). Ainda não existe versão para Intel.",
     "update_title": "Atualizando",
     "update_text": "O app procura uma nova versão no GitHub quando abre, e você pode verificar a qualquer momento pelo menu do app (Check for Updates…). Para atualizar, baixe o novo zip e substitua o app em Aplicativos.",
     "source_title": "Compilar do código-fonte",
-    "source_text": "Requer Xcode e Homebrew. O script gera o app em modo Release e o compacta na pasta dist."
+    "source_text": "Requer Xcode. O último script gera o app em modo Release e o compacta na pasta dist."
   }
 }
 </i18n>
