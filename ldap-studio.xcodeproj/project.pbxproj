@@ -338,7 +338,7 @@
 					"$(SRCROOT)/core/vendor/lib",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				OTHER_LDFLAGS = (
 					"$(SRCROOT)/core/build/libldapstudio.a",
 					"-lldap",
@@ -396,7 +396,7 @@
 					"$(SRCROOT)/core/vendor/lib",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				OTHER_LDFLAGS = (
 					"$(SRCROOT)/core/build/libldapstudio.a",
 					"-lldap",
