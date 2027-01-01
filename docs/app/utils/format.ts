@@ -3,7 +3,11 @@ function formatSize(bytes: number): string {
 }
 
 function formatDate(date: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(date))
+  // A fixed time zone: the server runs in UTC and would print another day than the browser.
+  return new Intl.DateTimeFormat(locale, {
+    dateStyle: 'medium',
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date(date))
 }
 
 function formatCount(count: number, locale: string): string {
